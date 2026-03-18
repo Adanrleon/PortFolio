@@ -66,6 +66,14 @@ export default function HeroSection() {
                                 className="inline-flex h-14 items-center justify-center rounded-full border border-slate-700 bg-transparent px-8 text-base font-bold text-white transition-all hover:bg-slate-800 hover:border-slate-600"
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
+                                onClick={() => {
+                                    const link = document.createElement('a');
+                                    link.href = '/CV.pdf';
+                                    link.download = 'CV.pdf';
+                                    document.body.appendChild(link);
+                                    link.click();
+                                    document.body.removeChild(link);
+                                }}
                             >
                                 Download Resume
                                 <span className="material-symbols-outlined ml-2 text-sm">download</span>

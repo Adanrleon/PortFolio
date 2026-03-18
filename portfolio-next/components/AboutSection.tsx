@@ -68,7 +68,7 @@ export default function AboutSection() {
                                 About Me
                             </h2>
                             <h3 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-                                Engineering meets <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-[#3713ec]">Design</span>
+                                Engineering meets Design
                             </h3>
                             <p className="text-slate-400 text-lg leading-relaxed mb-8">
                                 I bridge the gap between design and development, creating seamless digital products

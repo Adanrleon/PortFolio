@@ -18,9 +18,9 @@ export default function Footer() {
                 }}
             />
 
-            <div className="flex-1 flex flex-col items-center justify-center container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div className="flex-1 flex flex-col items-center justify-start pt-30 pb-12 container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                 <motion.h2
-                    className="text-4xl sm:text-6xl font-black text-white mb-4 tracking-tight"
+                    className="text-4xl sm:text-6xl font-black text-white mb-8 tracking-tight"
                     initial={{ opacity: 0, y: 30 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                     transition={{ duration: 0.7 }}
@@ -32,24 +32,69 @@ export default function Footer() {
                 </motion.h2>
 
                 <motion.p
-                    className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto"
+                    className="text-base sm:text-lg text-slate-300 mb-16 max-w-3xl mx-auto leading-relaxed"
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.6, delay: 0.15 }}
                 >
-                    I&apos;m currently available for freelance projects. Let&apos;s build something amazing together.
+                    Building cool things is what I love most. If you&apos;re dreaming up a project, or just curious to chat about design and code, drop me a line — I&apos;m always up for new adventures.
                 </motion.p>
 
-                <motion.button
-                    className="inline-flex h-16 items-center justify-center rounded-full bg-white px-10 text-lg font-bold text-black transition-shadow hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)]"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.97 }}
-                >
-                    Start a Project
-                </motion.button>
+                {/* Contact Grid with Icons */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 w-full max-w-4xl">
+                    {/* Email */}
+                    <motion.a
+                        href="mailto:adanleon05@gmail.com"
+                        className="group flex flex-col items-center p-6 rounded-xl border border-slate-800/50 bg-slate-800/10 hover:border-[#3713ec]/50 hover:bg-[#3713ec]/10 transition-all duration-300"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                        transition={{ duration: 0.6, delay: 0.3 }}
+                        whileHover={{ y: -4 }}
+                    >
+                        <div className="w-12 h-12 rounded-full bg-[#3713ec]/20 flex items-center justify-center mb-4 group-hover:bg-[#3713ec]/40 transition-colors duration-300">
+                            <span className="material-symbols-outlined text-[#3713ec] group-hover:scale-110 transition-transform duration-300">mail</span>
+                        </div>
+                        <p className="text-xs uppercase tracking-widest text-slate-500 mb-3 font-semibold group-hover:text-[#3713ec]">Email</p>
+                        <p className="text-white group-hover:text-[#3713ec] transition-colors duration-300 text-sm sm:text-base font-medium">
+                            adanleon05@gmail.com
+                        </p>
+                    </motion.a>
+
+                    {/* Phone */}
+                    <motion.a
+                        href="tel:+18293766606"
+                        className="group flex flex-col items-center p-6 rounded-xl border border-slate-800/50 bg-slate-800/10 hover:border-[#3713ec]/50 hover:bg-[#3713ec]/10 transition-all duration-300"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                        transition={{ duration: 0.6, delay: 0.4 }}
+                        whileHover={{ y: -4 }}
+                    >
+                        <div className="w-12 h-12 rounded-full bg-[#3713ec]/20 flex items-center justify-center mb-4 group-hover:bg-[#3713ec]/40 transition-colors duration-300">
+                            <span className="material-symbols-outlined text-[#3713ec] group-hover:scale-110 transition-transform duration-300">phone</span>
+                        </div>
+                        <p className="text-xs uppercase tracking-widest text-slate-500 mb-3 font-semibold group-hover:text-[#3713ec]">Phone</p>
+                        <p className="text-white group-hover:text-[#3713ec] transition-colors duration-300 text-sm sm:text-base font-medium">
+                            (829) 376-6606
+                        </p>
+                    </motion.a>
+
+                    {/* Location */}
+                    <motion.div
+                        className="group flex flex-col items-center p-6 rounded-xl border border-slate-800/50 bg-slate-800/10 hover:border-[#3713ec]/50 hover:bg-[#3713ec]/10 transition-all duration-300"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                        transition={{ duration: 0.6, delay: 0.5 }}
+                        whileHover={{ y: -4 }}
+                    >
+                        <div className="w-12 h-12 rounded-full bg-[#3713ec]/20 flex items-center justify-center mb-4 group-hover:bg-[#3713ec]/40 transition-colors duration-300">
+                            <span className="material-symbols-outlined text-[#3713ec] group-hover:scale-110 transition-transform duration-300">location_on</span>
+                        </div>
+                        <p className="text-xs uppercase tracking-widest text-slate-500 mb-3 font-semibold group-hover:text-[#3713ec]">Location</p>
+                        <p className="text-white group-hover:text-[#3713ec] transition-colors duration-300 text-sm sm:text-base font-medium">
+                            Santo Domingo,<br />República Dominicana
+                        </p>
+                    </motion.div>
+                </div>
 
             </div>
             <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-6 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">

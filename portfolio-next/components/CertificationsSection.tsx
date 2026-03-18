@@ -234,42 +234,48 @@ export default function CertificationsSection() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0a0a0e]/95 backdrop-blur-md"
+                            transition={{ duration: 0.2 }}
+                            className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#0a0a0e]/95 backdrop-blur-lg"
                             onClick={() => setSelectedCert(null)}
                         >
                             <motion.div
-                                initial={{ scale: 0.95, opacity: 0, y: 30 }}
-                                animate={{ scale: 1, opacity: 1, y: 0 }}
-                                exit={{ scale: 0.95, opacity: 0, y: 30 }}
-                                transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                                className="relative w-full max-w-5xl bg-[#0f0f13] rounded-3xl overflow-hidden border border-slate-800 shadow-[0_0_100px_-20px_rgba(55,19,236,0.3)] flex flex-col max-h-[90vh]"
+                                initial={{ scale: 0.9, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                exit={{ scale: 0.9, opacity: 0 }}
+                                transition={{ type: "spring", damping: 30, stiffness: 350, duration: 0.35 }}
+                                className="relative w-full h-[92vh] sm:h-[90vh] md:max-w-7xl bg-[#0f0f13] rounded-2xl md:rounded-3xl overflow-hidden border border-slate-800/50 shadow-2xl flex flex-col"
                                 onClick={(e) => e.stopPropagation()}
                             >
-                                <div className="flex items-center justify-between p-6 border-b border-slate-800 shrink-0">
-                                    <div className="flex items-center gap-4">
-                                        <div className="p-3 rounded-2xl bg-[#1e1933] text-blue-400">
-                                            <span className="material-symbols-outlined text-[28px]">{selectedCert.icon}</span>
+                                {/* Compact Header */}
+                                <div className="flex items-center justify-between px-3 py-3 sm:px-5 sm:py-4 md:px-6 md:py-5 border-b border-slate-800/30 shrink-0 bg-[#0f0f13]/60 backdrop-blur-sm gap-3">
+                                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                                        <div className="p-2 sm:p-2.5 rounded-lg sm:rounded-xl bg-[#1e1933] text-blue-400 shrink-0">
+                                            <span className="material-symbols-outlined text-[20px] sm:text-[24px]">{selectedCert.icon}</span>
                                         </div>
-                                        <div>
-                                            <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">{selectedCert.title}</h3>
-                                            <p className="text-slate-400 font-medium">{selectedCert.institution} &bull; {selectedCert.year}</p>
+                                        <div className="min-w-0">
+                                            <h3 className="text-sm sm:text-base md:text-lg font-bold text-white leading-tight truncate">{selectedCert.title}</h3>
+                                            <p className="text-xs sm:text-xs md:text-sm text-slate-400 font-medium truncate">{selectedCert.institution} • {selectedCert.year}</p>
                                         </div>
                                     </div>
                                     <button
                                         onClick={() => setSelectedCert(null)}
-                                        className="p-3 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-all duration-300"
+                                        className="p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-all duration-300 shrink-0"
+                                        aria-label="Close certificate"
                                     >
-                                        <span className="material-symbols-outlined text-2xl">close</span>
+                                        <span className="material-symbols-outlined text-lg sm:text-xl">close</span>
                                     </button>
                                 </div>
-                                <div className="relative w-full flex-grow bg-black/40 min-h-[300px]">
+
+                                {/* Image Container - Maximized */}
+                                <div className="relative w-full flex-grow overflow-hidden bg-gradient-to-b from-black/30 to-black/50">
                                     <Image
                                         src={selectedCert.image}
                                         alt={selectedCert.title}
                                         fill
-                                        className="object-contain p-4 sm:p-8"
-                                        sizes="(max-width: 1024px) 100vw, 1024px"
+                                        className="object-contain"
+                                        sizes="(max-width: 640px) 95vw, (max-width: 1024px) 90vw, calc(100vw - 80px)"
                                         priority
+                                        quality={100}
                                     />
                                 </div>
                             </motion.div>

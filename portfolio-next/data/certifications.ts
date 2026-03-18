@@ -3,7 +3,7 @@ import type { Certification } from "@/types/certifications";
 export const certifications: Certification[] = [
     {
         id: 1,
-        title: "User Experience: Research and prototypes",
+        title: "Human-Centered Design: an Introduction",
         institution: "Universidad de California en San Diego",
         year: "2025",
         icon: "design_services",
@@ -12,47 +12,92 @@ export const certifications: Certification[] = [
     },
     {
         id: 2,
-        title: "SQL Server Database Programming",
-        institution: "ITLA",
-        year: "2024",
-        icon: "database",
+        title: "Design Principles: an Introduction",
+        institution: "Universidad de California en San Diego",
+        year: "2025",
+        icon: "design_services",
         color: "group-hover:text-blue-400 group-hover:border-blue-500/50",
-        image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=800&auto=format&fit=crop"
+        image: "/certificado2.png"
     },
     {
         id: 3,
-        title: "Generative AI: Prompt Engineering",
-        institution: "IBM",
+        title: "Input and Interaction",
+        institution: "Universidad de California en San Diego",
         year: "2025",
-        icon: "memory",
-        color: "group-hover:text-teal-400 group-hover:border-teal-500/50",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop"
+        icon: "design_services",
+        color: "group-hover:text-blue-400 group-hover:border-blue-500/50",
+        image: "/certificado3.png"
     },
     {
         id: 4,
-        title: "Data Storage",
-        institution: "Huawei",
-        year: "2024",
-        icon: "cloud",
-        color: "group-hover:text-yellow-400 group-hover:border-yellow-500/50",
-        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop"
+        title: "Information Design",
+        institution: "Universidad de California en San Diego",
+        year: "2025",
+        icon: "design_services",
+        color: "group-hover:text-blue-400 group-hover:border-blue-500/50",
+        image: "/certificado4.png"
     },
     {
         id: 5,
-        title: "Advanced React & Next.js",
-        institution: "Frontend Masters",
+        title: "User Experience: Research & Prototyping",
+        institution: "Universidad de California en San Diego",
         year: "2025",
-        icon: "terminal",
-        color: "group-hover:text-cyan-400 group-hover:border-cyan-500/50",
-        image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=800&auto=format&fit=crop"
+        icon: "design_services",
+        color: "group-hover:text-blue-400 group-hover:border-blue-500/50",
+        image: "/certificado5.png"
     },
     {
         id: 6,
-        title: "Cloud Architecture Foundations",
-        institution: "AWS Training",
+        title: "Process Improvement",
+        institution: "Capacítate para el Empleo",
         year: "2024",
-        icon: "filter_drama",
+        icon: "autorenew",
         color: "group-hover:text-orange-400 group-hover:border-orange-500/50",
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
+        image: "/certificado6.png"
+    },
+    {
+        id: 7,
+        title: "Object-Oriented Programmer",
+        institution: "Capacítate para el Empleo",
+        year: "2023",
+        icon: "code",
+        color: "group-hover:text-orange-400 group-hover:border-orange-500/50",
+        image: "/certificado7.png"
+    },
+    {
+        id: 8,
+        title: "Programming Logic",
+        institution: "Capacítate para el Empleo",
+        year: "2023",
+        icon: "code",
+        color: "group-hover:text-orange-400 group-hover:border-orange-500/50",
+        image: "/certificado8.png"
+    },
+    {
+        id: 9,
+        title: "Introduction to Programming",
+        institution: "Capacítate para el Empleo",
+        year: "2023",
+        icon: "code",
+        color: "group-hover:text-orange-400 group-hover:border-orange-500/50",
+        image: "/certificado9.png"
+    },
+    {
+        id: 10,
+        title: "Intermediate Python Programming Course",
+        institution: "Instituto Tecnológico de las Américas (ITLA)",
+        year: "2023",
+        icon: "code",
+        color: "group-hover:text-orange-400 group-hover:border-orange-500/50",
+        image: "/certificado11.png"
+    },
+    {
+        id: 11,
+        title: "Introduction to Programming",
+        institution: "Instituto Tecnológico de las Américas (ITLA)",
+        year: "2023",
+        icon: "code",
+        color: "group-hover:text-orange-400 group-hover:border-orange-500/50",
+        image: "/certificado10.png"
     },
 ];

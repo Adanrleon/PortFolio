@@ -4,6 +4,24 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function Header() {
+    const handleCenteredScroll = (sectionId: string) => {
+        const element = document.querySelector(sectionId);
+        if (!element) return;
+
+        const elementRect = element.getBoundingClientRect();
+        const elementTop = window.scrollY + elementRect.top;
+        const elementHeight = elementRect.height;
+        const viewportHeight = window.innerHeight;
+
+        // Calcular punto para centrar la sección en el viewport
+        const centerScroll = elementTop + (elementHeight / 2) - (viewportHeight / 2);
+
+        window.scrollTo({
+            top: centerScroll,
+            behavior: "smooth"
+        });
+    };
+
     return (
         <motion.header
             className="fixed top-0 left-0 right-0 z-50 px-4 py-4 sm:px-10"
@@ -24,18 +42,25 @@ export default function Header() {
                 <nav className="hidden md:flex items-center gap-8">
                     {[
                         { href: "#about", label: "About" },
-                        { href: "#services", label: "Services" },
+                        { href: "#services", label: "Services", centered: true },
                         { href: "#work", label: "Work" },
-                        { href: "#process", label: "Process" },
+                        { href: "#process", label: "Process", centered: true },
                         { href: "#contact", label: "Contact" },
                     ].map((link) => (
-                        <Link
+                        <button
                             key={link.href}
-                            href={link.href}
-                            className="text-slate-300 hover:text-white text-sm font-medium transition-colors"
+                            onClick={() => {
+                                if (link.centered) {
+                                    handleCenteredScroll(link.href);
+                                } else {
+                                    const element = document.querySelector(link.href);
+                                    element?.scrollIntoView({ behavior: "smooth" });
+                                }
+                            }}
+                            className="text-slate-300 hover:text-white text-sm font-medium transition-colors cursor-pointer bg-transparent border-none p-0"
                         >
                             {link.label}
-                        </Link>
+                        </button>
                     ))}
                 </nav>
 
