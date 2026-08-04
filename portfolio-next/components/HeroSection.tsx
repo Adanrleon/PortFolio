@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import StrokeText from "./StrokeText";
 
 export default function HeroSection() {
     return (
-        <section className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-20">
+        <section className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-4">
             {/* Background Glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[500px] bg-[#3713ec]/20 blur-[120px] rounded-full pointer-events-none" />
 
@@ -12,30 +13,39 @@ export default function HeroSection() {
                 <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
                     {/* Left: Text Content */}
                     <div className="flex-1 text-center lg:text-left">
-                        <motion.div
-                            className="inline-flex items-center gap-2 rounded-full border border-[#3713ec]/30 bg-[#3713ec]/10 px-3 py-1 text-xs font-medium text-[#3713ec] mb-6"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.1 }}
-                        >
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3713ec] opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3713ec]" />
-                            </span>
-                            Available for new projects
-                        </motion.div>
 
                         <motion.h1
-                            className="mb-6 text-5xl font-black leading-[1.1] tracking-tight text-white sm:text-7xl lg:text-8xl"
+                            className="mb-6 flex flex-col items-center lg:items-start gap-0"
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.25 }}
                         >
-                            Building <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3713ec] to-purple-400">
-                                Digital
-                            </span>{" "}
-                            Excellence
+                            <StrokeText
+                                text="Building"
+                                strokeColor="#a78bfa"
+                                fillColor="#ffffff"
+                                strokeWidth={1}
+                                fontSize={100}
+                                fontWeight={900}
+                                letterSpacing={-4}
+                                drawDuration={1.4}
+                                fillDelay={0.15}
+                                trigger="scroll"
+                                align="left"
+                            />
+                            <StrokeText
+                                text="Digital Excellence"
+                                strokeColor="#3713ec"
+                                fillColor="#a78bfa"
+                                strokeWidth={1}
+                                fontSize={100}
+                                fontWeight={900}
+                                letterSpacing={-4}
+                                drawDuration={1.6}
+                                fillDelay={0.2}
+                                trigger="scroll"
+                                align="left"
+                            />
                         </motion.h1>
 
                         <motion.p
@@ -58,6 +68,9 @@ export default function HeroSection() {
                                 className="inline-flex h-14 items-center justify-center rounded-full bg-[#3713ec] px-8 text-base font-bold text-white transition-all hover:bg-[#3713ec]/90 hover:shadow-lg hover:shadow-[#3713ec]/25"
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
+                                onClick={() => {
+                                    document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" });
+                                }}
                             >
                                 View My Work
                                 <span className="material-symbols-outlined ml-2 text-sm">arrow_outward</span>

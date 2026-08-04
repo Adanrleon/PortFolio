@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import DepthText from "./DepthText";
 
 export default function Footer() {
     const ref = useRef<HTMLElement>(null);
@@ -20,15 +21,33 @@ export default function Footer() {
 
             <div className="flex-1 flex flex-col items-center justify-start pt-30 pb-12 container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                 <motion.h2
-                    className="text-4xl sm:text-6xl font-black text-white mb-8 tracking-tight"
+                    className="flex flex-col items-center mb-8 gap-0"
                     initial={{ opacity: 0, y: 30 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                     transition={{ duration: 0.7 }}
                 >
-                    Ready to start <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3713ec] to-purple-500">
-                        the next big thing?
-                    </span>
+                    <DepthText
+                        text="Ready to start"
+                        faceColor="#ffffff"
+                        depthColor="#1a0a6e"
+                        fontSize="clamp(2rem, 7vw, 4.5rem)"
+                        fontWeight={900}
+                        depth={2}
+                        tilt={6}
+                        layers={20}
+                        orbitSpeed={0.25}
+                    />
+                    <DepthText
+                        text="the next big thing?"
+                        faceColor="#a855f7"
+                        depthColor="#3713ec"
+                        fontSize="clamp(2rem, 7vw, 4.5rem)"
+                        fontWeight={900}
+                        depth={2}
+                        tilt={6}
+                        layers={20}
+                        orbitSpeed={0.25}
+                    />
                 </motion.h2>
 
                 <motion.p
@@ -98,10 +117,12 @@ export default function Footer() {
 
             </div>
             <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-6 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
-                <p>© {new Date().getFullYear()} DevPortfolio. All rights reserved.</p>
+                <p>© {new Date().getFullYear()} Adan León. All rights reserved.</p>
                 <div className="flex gap-6 items-center">
                     <Link
-                        href="#"
+                        href="https://github.com/Adanrleon"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label="GitHub"
                         className="text-slate-500 hover:text-white hover:scale-125 transition-all duration-300"
                     >
@@ -110,7 +131,9 @@ export default function Footer() {
                         </svg>
                     </Link>
                     <Link
-                        href="#"
+                        href="https://www.linkedin.com/in/adan-leon/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label="LinkedIn"
                         className="text-slate-500 hover:text-[#0a66c2] hover:scale-125 transition-all duration-300"
                     >
@@ -118,15 +141,7 @@ export default function Footer() {
                             <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                         </svg>
                     </Link>
-                    <Link
-                        href="#"
-                        aria-label="X (Twitter)"
-                        className="text-slate-500 hover:text-white hover:scale-125 transition-all duration-300"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                        </svg>
-                    </Link>
+
                 </div>
             </div>
         </footer>

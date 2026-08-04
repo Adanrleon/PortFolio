@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio Personal
 
-## Getting Started
+Bienvenido a mi portafolio digital, un espacio diseñado para mostrar mi trabajo, mis habilidades y mi visión como desarrollador web. Este proyecto es una experiencia interactiva y elegante construida con las últimas tecnologías del ecosistema React.
 
-First, run the development server:
+## Sobre el proyecto
+
+Este sitio es un portafolio profesional que reúne:
+
+- una presentación clara y moderna de mis servicios
+- una sección de proyectos con enlaces directos a prototipos y detalles
+- una sección de certificaciones y proceso de trabajo
+- un diseño responsive con animaciones suaves y transiciones fluidas
+- una navegación optimizada para escritorio y móvil
+
+La estructura está pensada para que visitantes y reclutadores encuentren rápidamente quién soy, qué ofrezco y cómo contactarme.
+
+## Mi trayectoria
+
+Soy un desarrollador apasionado por el diseño digital y la experiencia de usuario. Mi trayectoria combina:
+
+- la creación de sitios web con identidad visual fuerte
+- el trabajo con interfaces interactivas y animadas
+- la implementación de componentes reutilizables y responsivos
+- la integración de prototipos y contenidos de diseño con código real
+
+En este portafolio, presento proyectos que reflejan creatividad, cuidado en los detalles y una comprensión sólida de cómo comunicar ideas digitales con claridad.
+
+## Tecnologías utilizadas
+
+Este proyecto se construyó con una pila moderna y orientada al rendimiento:
+
+- **Next.js 16**: para el rendering rápido y la estructura de la aplicación
+- **React 19**: para componentes declarativos y control de estado
+- **Tailwind CSS v4**: para estilos utilitarios limpios, rápidos y responsivos
+- **Framer Motion**: para animaciones fluidas y microinteracciones visuales
+- **GSAP**: para efectos avanzados de carrusel y movimiento
+- **TypeScript**: para seguridad de tipos y mejor mantenibilidad
+- **Lucide React**: para iconografía refinada y consistente
+- **shadcn + Tailwind**: para componentes UI bien estructurados y personalizables
+
+## Estructura del proyecto
+
+- `app/`: páginas y layout principal de la aplicación
+- `components/`: componentes reutilizables del portafolio
+- `data/`: contenidos de proyectos, servicios y certificaciones
+- `public/`: recursos estáticos y activos del proyecto
+- `lib/`: utilidades compartidas
+- `types/`: definiciones de tipos TypeScript
+
+## Cómo ejecutar el proyecto
+
+Instala las dependencias y ejecuta en modo de desarrollo:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre el sitio en tu navegador en:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Para una versión de producción, compila el proyecto con:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Contacto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Este portafolio es una carta de presentación profesional que busca transmitir mi estilo, técnica y atención a los detalles. Si te interesa trabajar conmigo, aquí encontrarás la información de contacto y el tono visual que mejor representa mi trabajo.

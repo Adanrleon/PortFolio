@@ -13,6 +13,7 @@ export interface Project {
   imageUrl: string;
   imageAlt: string;
   reversed?: boolean;
+  figmaUrl?: string;
 }
 
 export interface Service {

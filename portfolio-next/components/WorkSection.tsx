@@ -7,10 +7,28 @@ import { useRef } from "react";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types";
 
+import DepthCarousel from "./DepthCarousel";
+
 function ProjectRow({ project, index }: { project: Project; index: number }) {
     const ref = useRef<HTMLDivElement>(null);
     const isInView = useInView(ref, { once: true, margin: "-60px" });
     const direction = project.reversed ? 1 : -1;
+
+    const projectId = project.id;
+    const carouselItems = [
+        { image: `/Proyecto ${projectId}/image 1.png`, alt: `${project.title} image 1` },
+        { image: `/Proyecto ${projectId}/image 2.png`, alt: `${project.title} image 2` },
+        { image: `/Proyecto ${projectId}/image 3.png`, alt: `${project.title} image 3` },
+        { image: `/Proyecto ${projectId}/image 4.png`, alt: `${project.title} image 4` },
+        { image: `/Proyecto ${projectId}/image 5.png`, alt: `${project.title} image 5` },
+    ];
+
+    const isTablet = index === 0 || index === 3;
+    const customWidth = isTablet ? 650 : 280;
+    const customHeight = isTablet ? 420 : 480;
+    const containerHeight = isTablet ? "h-[500px] lg:h-[500px]" : "h-[450px] lg:h-[480px]";
+    const customSpread = isTablet ? 130 : 90;
+    const customDepth = isTablet ? 300 : 90;
 
     return (
         <motion.div
@@ -20,18 +38,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: direction * 60 }}
             transition={{ duration: 0.7, delay: index * 0.1 }}
         >
-            <div className={`${project.reversed ? "lg:order-2" : ""} relative overflow-hidden rounded-2xl aspect-video bg-slate-800 border border-slate-800`}>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity" />
-                <Image
-                    src={project.imageUrl}
-                    alt={project.imageAlt}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+            <div className={`${project.reversed ? "lg:order-2" : ""} relative rounded-2xl w-full ${containerHeight}`}>
+                <DepthCarousel
+                    items={carouselItems}
+                    className={`w-full h-full ${isTablet ? 'carousel-tablet' : 'carousel-phone'}`}
+                    cardWidth={customWidth}
+                    cardHeight={customHeight}
+                    spread={customSpread}
+                    depth={customDepth}
                 />
-                <div className="absolute top-4 left-4 z-20 bg-black/50 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full text-xs font-medium text-white">
-                    {project.category}
-                </div>
             </div>
 
             <div className={`${project.reversed ? "lg:order-1 lg:pr-8" : "lg:pl-8"} flex flex-col gap-4`}>
@@ -47,12 +62,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                     ))}
                 </div>
                 <div className="flex gap-4">
-                    <motion.button
+                    <motion.a
+                        href={project.figmaUrl ?? '#'}
+                        target="_blank"
+                        rel="noreferrer"
                         className="flex items-center gap-2 text-white font-semibold hover:text-[#3713ec] transition-colors"
                         whileHover={{ x: 4 }}
                     >
-                        View Case Study <span className="material-symbols-outlined text-sm">arrow_outward</span>
-                    </motion.button>
+                        View Figma Link <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                    </motion.a>
                 </div>
             </div>
         </motion.div>
@@ -77,9 +95,9 @@ export default function WorkSection() {
                         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Selected Work</h2>
                         <p className="text-slate-400">Recent projects that define my standard of quality.</p>
                     </div>
-                    <Link href="#" className="text-white hover:text-[#3713ec] transition-colors flex items-center gap-2 font-medium">
-                        View All Projects <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                    </Link>
+                    <span className="text-slate-400 flex items-center gap-2 font-medium">
+                        More projects coming soon <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    </span>
                 </motion.div>
 
                 <div className="space-y-16">

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import ProfileCard from "./ProfileCard";
 
 export default function AboutSection() {
     const ref = useRef<HTMLElement>(null);
@@ -15,17 +15,17 @@ export default function AboutSection() {
     ];
 
     return (
-        <section ref={ref} className="h-screen bg-[#050505] relative flex items-center" id="about">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
-                <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-10 lg:gap-16 items-center max-w-[1120px] w-full">
-                    {/* Left: Portrait */}
+        <section ref={ref} className="min-h-screen bg-[#050505] relative flex items-center justify-center pt-20 pb-32" id="about">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center min-h-full py-10">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,420px)_1fr] gap-12 lg:gap-28 items-center max-w-[1120px] w-full">
+                    {/* Left: Profile Card */}
                     <motion.div
                         className="relative order-2 lg:order-1"
                         initial={{ opacity: 0, x: -40 }}
                         animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                        {/* Vibrating Glow Blob Behind Photo */}
+                        {/* Vibrating Glow Blob Behind Profile Card */}
                         <motion.div
                             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-tr from-[#3713ec]/40 via-purple-500/20 to-teal-400/20 rounded-full blur-[70px] -z-10"
                             animate={{
@@ -35,19 +35,20 @@ export default function AboutSection() {
                             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                         />
 
-                        {/* Floating Image Container */}
                         <motion.div
-                            className="relative h-[55vh] w-full sm:w-[320px] max-w-xs mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-slate-700/50 shadow-[0_0_40px_-10px_rgba(55,19,236,0.3)]"
+                            className="relative h-[45vh] sm:h-[55vh] w-full sm:w-[380px] max-w-sm mx-auto lg:mx-0"
                             animate={{ y: [0, -15, 0] }}
                             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                         >
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-transparent z-10" />
-                            <Image
-                                src="/about-me.jpg"
-                                alt="Adan León - Engineering meets Design"
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 50vw"
+                            <ProfileCard
+                                avatarUrl="/me.png"
+                                miniAvatarUrl="/me.png"
+                                iconUrl="/profile-card-icon.svg"
+                                grainUrl="/profile-card-icon.svg"
+                                name="Adan León"
+                                title="Software Engineer"
+                                showUserInfo={false}
+                                className="h-full"
                             />
                         </motion.div>
                     </motion.div>
@@ -87,7 +88,7 @@ export default function AboutSection() {
                                 transition={{ duration: 1, delay: 0.6, ease: "circOut" }}
                             />
 
-                            <div className="grid grid-cols-3 gap-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                 {stats.map((stat, index) => (
                                     <motion.div
                                         key={stat.label}
