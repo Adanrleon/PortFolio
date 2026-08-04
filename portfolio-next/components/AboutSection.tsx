@@ -36,13 +36,13 @@ export default function AboutSection() {
                         />
 
                         <motion.div
-                            className="relative h-[45vh] sm:h-[55vh] w-full sm:w-[380px] max-w-sm mx-auto lg:mx-0"
+                            className="relative h-[55vh] w-full sm:w-[380px] max-w-sm mx-auto lg:mx-0"
                             animate={{ y: [0, -15, 0] }}
                             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                         >
                             <ProfileCard
-                                avatarUrl="/me.png"
-                                miniAvatarUrl="/me.png"
+                                avatarUrl="/mee.png"
+                                miniAvatarUrl="/mee.png"
                                 iconUrl="/profile-card-icon.svg"
                                 grainUrl="/profile-card-icon.svg"
                                 name="Adan León"
@@ -88,7 +88,7 @@ export default function AboutSection() {
                                 transition={{ duration: 1, delay: 0.6, ease: "circOut" }}
                             />
 
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <div className="grid grid-cols-3 gap-6">
                                 {stats.map((stat, index) => (
                                     <motion.div
                                         key={stat.label}
