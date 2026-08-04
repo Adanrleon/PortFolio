@@ -47,27 +47,28 @@ Este proyecto se construyó con una pila moderna y orientada al rendimiento:
 - `lib/`: utilidades compartidas
 - `types/`: definiciones de tipos TypeScript
 
-## Cómo ejecutar el proyecto
-
-Instala las dependencias y ejecuta en modo de desarrollo:
-
-```bash
-npm install
-npm run dev
-```
-
-Abre el sitio en tu navegador en:
-
-```bash
-http://localhost:3000
-```
-
-Para una versión de producción, compila el proyecto con:
-
-```bash
-npm run build
-```
-
 ## Contacto
 
 Este portafolio es una carta de presentación profesional que busca transmitir mi estilo, técnica y atención a los detalles. Si te interesa trabajar conmigo, aquí encontrarás la información de contacto y el tono visual que mejor representa mi trabajo.
+
+## Despliegue en Netlify
+
+Este proyecto ya está listo para desplegarse en Netlify con el plugin oficial de Next.js.
+
+- Comando de build: `npm run build`
+- Carpeta de publicación: `.netlify/next`
+- Plugin requerido: `@netlify/plugin-nextjs`
+
+### Cómo desplegar paso a paso
+
+1. Crea una cuenta en [Netlify](https://app.netlify.com/signup) si aún no tienes una.
+2. En el panel de Netlify, selecciona "New site" y elige "Import from Git".
+3. Conecta tu repositorio de GitHub y selecciona `Adanrleon/PortFolio`.
+4. En los ajustes del deploy, usa:
+   - Build command: `npm run build`
+   - Publish directory: `.netlify/next`
+5. Haz clic en "Deploy site" y espera a que Netlify complete el proceso.
+
+### Nota
+
+El archivo `netlify.toml` ya está incluido en el proyecto para facilitar la configuración y el despliegue con Next.js en Netlify.
